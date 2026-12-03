@@ -1,7 +1,7 @@
-mod common;
+mod vectors;
 
-use common::hex;
 use crypto::{Aead, Error, Mask};
+use vectors::hex;
 
 fn sample(text: &str) -> [u8; 16] {
     hex(text).try_into().unwrap()

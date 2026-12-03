@@ -1,5 +1,5 @@
-use crate::common::hex;
 use crate::data::*;
+use crate::vectors::hex;
 use crypto::{Error, Verifier};
 
 fn full(bits: usize) -> Vec<u8> {

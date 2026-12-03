@@ -1,7 +1,7 @@
-mod common;
+mod vectors;
 
-use common::hex;
 use crypto::{Hash, Running};
+use vectors::hex;
 
 const ALL: [Hash; 3] = [Hash::Sha256, Hash::Sha384, Hash::Sha512];
 

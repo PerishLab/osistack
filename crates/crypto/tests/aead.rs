@@ -1,7 +1,7 @@
-mod common;
+mod vectors;
 
-use common::hex;
 use crypto::{Aead, Error};
+use vectors::hex;
 
 const PLAIN: &str = "d9313225f88406e5a55909c5aff5269a86a7a9531534f7da2e4c303d8a318a721c3c0c95956809532fcf0e2449a6b525b16aedf5aa0de657ba637b39";
 const AAD: &str = "feedfacedeadbeeffeedfacedeadbeefabaddad2";
@@ -202,10 +202,10 @@ fn empty() {
 #[test]
 #[ignore = "wycheproof"]
 fn proving() {
-    let Some(aes) = common::cases::rows("aes_gcm_test.txt") else {
+    let Some(aes) = vectors::cases::rows("aes_gcm_test.txt") else {
         return;
     };
-    let Some(chacha) = common::cases::rows("chacha20_poly1305_test.txt") else {
+    let Some(chacha) = vectors::cases::rows("chacha20_poly1305_test.txt") else {
         return;
     };
     assert!(checked(Aead::Aes128, &aes) > 0);
@@ -213,7 +213,7 @@ fn proving() {
     assert!(checked(Aead::Chacha, &chacha) > 0);
 }
 
-fn checked(aead: Aead, rows: &[common::cases::Case]) -> usize {
+fn checked(aead: Aead, rows: &[vectors::cases::Case]) -> usize {
     let mut seen = 0;
     for case in rows {
         let key = case.bytes("key");

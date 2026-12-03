@@ -1,7 +1,7 @@
-mod common;
+mod vectors;
 
-use common::hex;
 use crypto::{Error, Hash, Secret};
+use vectors::hex;
 
 const SALT: &str = "38762cf7f55934b34d179ae6a4c80cadccbb7f0a";
 const CID: &str = "8394c8f03e515708";
