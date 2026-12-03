@@ -3,5 +3,5 @@ mod ecdsa;
 mod keys;
 mod rsa;
 
-#[path = "../common/mod.rs"]
-mod common;
+#[path = "../vectors/mod.rs"]
+mod vectors;

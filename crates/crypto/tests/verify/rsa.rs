@@ -1,5 +1,5 @@
-use crate::common::hex;
 use crate::data::*;
+use crate::vectors::hex;
 use crypto::{Error, Hash, Scheme, Verifier};
 
 fn key() -> Verifier {

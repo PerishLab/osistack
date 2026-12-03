@@ -1,7 +1,7 @@
-mod common;
+mod vectors;
 
-use common::hex;
 use crypto::{Error, Hash, hmac};
+use vectors::hex;
 
 fn cases() -> Vec<(String, String, &'static str)> {
     let text =

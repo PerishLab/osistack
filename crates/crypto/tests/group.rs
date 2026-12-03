@@ -1,7 +1,7 @@
-mod common;
+mod vectors;
 
-use common::hex;
 use crypto::{Error, Group};
+use vectors::hex;
 
 const ALICE: &str = "77076d0a7318a57d3c16c17251b26645df4c2f87ebc0992ab177fba51db92c2a";
 const BOB: &str = "5dab087e624a8a4b79e17f8b83800ee66f3bb1292618b6fd1c2f8b27ff88e0eb";
@@ -224,7 +224,7 @@ fn spoiled() {
 #[test]
 #[ignore = "wycheproof"]
 fn proving() {
-    let Some(rows) = common::cases::rows("x25519_test.txt") else {
+    let Some(rows) = vectors::cases::rows("x25519_test.txt") else {
         return;
     };
     let mut seen = 0;
