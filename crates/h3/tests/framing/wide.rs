@@ -21,7 +21,7 @@ fn chunks(framer: &mut Framer, total: u64) -> u64 {
 }
 
 #[test]
-fn eightbyte() {
+fn maximum() {
     let wide = bytes("00 c0 00 00 00 00 00 00 02 68 69");
     let (frame, used) = Frame::decode(&wide, LIMIT).unwrap().unwrap();
     assert_eq!(frame, Frame::Data(b"hi".to_vec()));

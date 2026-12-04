@@ -114,7 +114,7 @@ fn pair(aead: Aead) -> (Cycle, Cycle) {
     (Cycle::new(derived.clone()), Cycle::new(derived))
 }
 
-fn short(phase: bool, number: u64) -> (Vec<u8>, usize) {
+fn short(phase: quic::Parity, number: u64) -> (Vec<u8>, usize) {
     let coded = Number::new(number, None).unwrap();
     let header = Short {
         spin: false,
@@ -155,14 +155,14 @@ fn opened(number: u64, header: &[u8], payload: &[u8]) -> Opened {
 fn fresh() {
     for aead in [Aead::Aes128, Aead::Aes256, Aead::Chacha] {
         let (sender, receiver) = pair(aead);
-        assert!(!sender.phase());
-        let (header, offset) = short(false, 0);
+        assert_eq!(sender.phase(), quic::Parity::Zero);
+        let (header, offset) = short(quic::Parity::Zero, 0);
         let packet = sender.protect(0, &header, b"ping").unwrap();
         assert_eq!(
             receiver.unprotect(&packet, offset, None).unwrap(),
             opened(0, &header, b"ping")
         );
-        let (wrong, _) = short(true, 0);
+        let (wrong, _) = short(quic::Parity::One, 0);
         assert_eq!(sender.protect(0, &wrong, b"ping"), Err(Error::Kind));
     }
 }
@@ -173,8 +173,8 @@ fn advanced() {
         let (mut sender, mut receiver) = pair(aead);
         sender.advance().unwrap();
         receiver.advance().unwrap();
-        assert!(sender.phase());
-        let (header, offset) = short(true, 1);
+        assert_eq!(sender.phase(), quic::Parity::One);
+        let (header, offset) = short(quic::Parity::One, 1);
         let packet = sender.protect(1, &header, b"next").unwrap();
         assert_eq!(
             receiver.unprotect(&packet, offset, None).unwrap(),
@@ -193,14 +193,14 @@ fn advanced() {
 fn previous() {
     for aead in [Aead::Aes128, Aead::Aes256, Aead::Chacha] {
         let (sender, mut receiver) = pair(aead);
-        let (header, offset) = short(false, 3);
+        let (header, offset) = short(quic::Parity::Zero, 3);
         let packet = sender.protect(3, &header, b"old").unwrap();
         receiver.advance().unwrap();
         assert_eq!(
             receiver.unprotect(&packet, offset, None).unwrap(),
             opened(3, &header, b"old")
         );
-        let (header, _) = short(false, 4);
+        let (header, _) = short(quic::Parity::Zero, 4);
         assert_eq!(receiver.protect(4, &header, b"send"), Err(Error::Kind));
     }
 }
@@ -210,7 +210,7 @@ fn mismatch() {
     for aead in [Aead::Aes128, Aead::Aes256, Aead::Chacha] {
         let (mut sender, receiver) = pair(aead);
         sender.advance().unwrap();
-        let (header, offset) = short(true, 5);
+        let (header, offset) = short(quic::Parity::One, 5);
         let packet = sender.protect(5, &header, b"new").unwrap();
         assert_eq!(
             receiver.unprotect(&packet, offset, None),
@@ -220,7 +220,7 @@ fn mismatch() {
         let packet = sender.protect(6, &header, b"long").unwrap();
         assert!(receiver.unprotect(&packet, offset, None).is_err());
         assert_eq!(receiver.unprotect(&[], 1, None), Err(Error::Length));
-        let (header, offset) = short(true, 7);
+        let (header, offset) = short(quic::Parity::One, 7);
         let packet = keys(aead).protect(7, &header, b"sneak").unwrap();
         assert_eq!(
             receiver.unprotect(&packet, offset, None),

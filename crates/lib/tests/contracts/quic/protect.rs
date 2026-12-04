@@ -51,7 +51,7 @@ fn stream(hash: Hash, aead: Aead, seed: u8) {
         let number = Number::new(full, largest).unwrap();
         let short = Short {
             spin: false,
-            phase: false,
+            phase: quic::Parity::Zero,
             dcid: vec![4; 8],
             offset: 0,
         };
@@ -71,7 +71,7 @@ fn rotate(hash: Hash, aead: Aead) {
     let number = Number::new(5, Some(4)).unwrap();
     let short = Short {
         spin: false,
-        phase: true,
+        phase: quic::Parity::One,
         dcid: vec![4; 8],
         offset: 0,
     };

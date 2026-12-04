@@ -1,7 +1,7 @@
 #[allow(dead_code)]
-mod common;
+mod harness;
 
-use common::{Server, client, text};
+use harness::{Server, client, text};
 use osistack::http::{Method, Uri};
 use osistack::socket::{Error as Socket, Phase};
 use osistack::{Client, Error, h1};

@@ -21,7 +21,7 @@ fn frame(seen: &BTreeSet<u64>) -> Ack {
     Ack {
         largest: high,
         delay: 0,
-        first: high - low,
+        leading: high - low,
         ranges,
         ecn: None,
     }
@@ -122,7 +122,7 @@ fn trace() {
     let holes = Ack {
         largest: 3,
         delay: 0,
-        first: 0,
+        leading: 0,
         ranges: vec![(0, 1)],
         ecn: None,
     };
@@ -137,7 +137,7 @@ fn trace() {
     let holes = Ack {
         largest: 4,
         delay: 0,
-        first: 1,
+        leading: 1,
         ranges: vec![(0, 1)],
         ecn: None,
     };
@@ -147,7 +147,7 @@ fn trace() {
     let holes = Ack {
         largest: 5,
         delay: 0,
-        first: 2,
+        leading: 2,
         ranges: vec![(0, 1)],
         ecn: None,
     };

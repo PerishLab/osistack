@@ -1,5 +1,5 @@
 use crate::support::*;
-use quic::{Direction, Error, Param, Params, Side};
+use quic::{Direction, Error, Param, Side, Transport};
 
 impl Dice {
     fn number(&mut self) -> u64 {
@@ -59,9 +59,9 @@ fn trips() {
                 list.push(param);
             }
         }
-        let params = Params { list };
+        let params = Transport { list };
         let bytes = params.write().unwrap();
-        assert_eq!(Params::parse(&bytes).unwrap(), params);
+        assert_eq!(Transport::parse(&bytes).unwrap(), params);
     }
 }
 
@@ -71,14 +71,14 @@ fn damaged() {
     let mut kept = 0;
     for _ in 0..600 {
         let list = (0..1 + dice.below(8)).map(|_| dice.pick()).collect();
-        let Ok(mut bytes) = (Params { list }).write() else {
+        let Ok(mut bytes) = (Transport { list }).write() else {
             continue;
         };
         let at = dice.below(bytes.len());
         bytes[at] = dice.next() as u8;
-        if let Ok(found) = Params::parse(&bytes) {
+        if let Ok(found) = Transport::parse(&bytes) {
             kept += 1;
-            assert_eq!(Params::parse(&found.write().unwrap()).unwrap(), found);
+            assert_eq!(Transport::parse(&found.write().unwrap()).unwrap(), found);
         }
     }
     assert!(kept > 20);
@@ -89,13 +89,13 @@ fn noise() {
     let mut dice = Dice::new(13);
     for _ in 0..3000 {
         let bytes = dice.upto(40);
-        if let Ok(found) = Params::parse(&bytes) {
-            assert_eq!(Params::parse(&found.write().unwrap()).unwrap(), found);
+        if let Ok(found) = Transport::parse(&bytes) {
+            assert_eq!(Transport::parse(&found.write().unwrap()).unwrap(), found);
         }
     }
 }
 
-fn collect(dice: &mut Dice) -> Params {
+fn collect(dice: &mut Dice) -> Transport {
     let mut list: Vec<Param> = Vec::new();
     for _ in 0..1 + dice.below(10) {
         let param = dice.pick();
@@ -106,13 +106,13 @@ fn collect(dice: &mut Dice) -> Params {
             list.push(param);
         }
     }
-    Params { list }
+    Transport { list }
 }
 
-fn prefix(params: &Params, bytes: &[u8], size: usize) {
-    match Params::parse(&bytes[..size]) {
+fn prefix(params: &Transport, bytes: &[u8], size: usize) {
+    match Transport::parse(&bytes[..size]) {
         Ok(found) => {
-            assert_eq!(Params::parse(&found.write().unwrap()).unwrap(), found);
+            assert_eq!(Transport::parse(&found.write().unwrap()).unwrap(), found);
             assert!(params.list.starts_with(&found.list), "{size}");
         }
         Err(err) => assert_eq!(err, cut(), "{size}"),
@@ -126,9 +126,9 @@ fn prefixes() {
     for _ in 0..300 {
         let params = collect(&mut dice);
         let bytes = params.write().unwrap();
-        assert_eq!(Params::parse(&bytes).unwrap(), params);
+        assert_eq!(Transport::parse(&bytes).unwrap(), params);
         for cut in 0..bytes.len() {
-            if Params::parse(&bytes[..cut]).is_err() {
+            if Transport::parse(&bytes[..cut]).is_err() {
                 refused += 1;
             }
             prefix(&params, &bytes, cut);

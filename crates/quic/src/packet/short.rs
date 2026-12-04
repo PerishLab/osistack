@@ -3,10 +3,39 @@ use crate::packet::ident::LIMIT;
 use crate::packet::number::Number;
 use wire::{Reader, Writer};
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Parity {
+    #[default]
+    Zero,
+    One,
+}
+
+impl Parity {
+    pub fn flip(self) -> Self {
+        match self {
+            Self::Zero => Self::One,
+            Self::One => Self::Zero,
+        }
+    }
+
+    pub fn bit(self) -> u8 {
+        match self {
+            Self::Zero => 0,
+            Self::One => 1,
+        }
+    }
+}
+
+impl From<bool> for Parity {
+    fn from(set: bool) -> Self {
+        if set { Self::One } else { Self::Zero }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Short {
     pub spin: bool,
-    pub phase: bool,
+    pub phase: Parity,
     pub dcid: Vec<u8>,
     pub offset: usize,
 }
@@ -26,7 +55,7 @@ impl Short {
         }
         Ok(Self {
             spin: first & 0x20 != 0,
-            phase: first & 0x04 != 0,
+            phase: Parity::from(first & 0x04 != 0),
             dcid,
             offset,
         })
@@ -38,7 +67,7 @@ impl Short {
             return Err(Error::Length);
         }
         let spin = u8::from(self.spin) << 5;
-        let phase = u8::from(self.phase) << 2;
+        let phase = self.phase.bit() << 2;
         let mut writer = Writer::new();
         writer.byte(0x40 | spin | phase | number.bits());
         writer.put(&self.dcid);

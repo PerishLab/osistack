@@ -1,14 +1,16 @@
 use crypto::{Aead, Group, Hash};
-use quic::{Error, Frame, Handshake, Hearing, Initial, Kind, Long, Number, Opening, Param, Params};
+use quic::{
+    Error, Frame, Handshake, Hearing, Initial, Kind, Long, Number, Opening, Param, Transport,
+};
 use tls::{Extension, Hello, Message, Place, Reply, Share, Typed};
 
-struct Dest {
+struct Target {
     kind: Kind,
     dcid: Vec<u8>,
     scid: Vec<u8>,
 }
 
-impl Dest {
+impl Target {
     fn packet(&self, keys: &quic::Keys, number: u64, payload: &[u8]) -> Vec<u8> {
         let written = Number::new(number, None).unwrap();
         let long = Long {
@@ -34,8 +36,8 @@ impl Dest {
     }
 }
 
-fn params(scid: &[u8]) -> Params {
-    Params {
+fn params(scid: &[u8]) -> Transport {
+    Transport {
         list: vec![Param::Idle(30_000), Param::Source(scid.to_vec())],
     }
 }
@@ -115,7 +117,7 @@ fn accepts() {
     .write(hello.spoken())
     .unwrap();
     let (reply, spoken, shared) = reply(&hello, &chosen);
-    let initial = Dest {
+    let initial = Target {
         kind: Kind::Initial,
         dcid: client.to_vec(),
         scid: server.to_vec(),
@@ -133,7 +135,7 @@ fn accepts() {
     )
     .unwrap();
     let rest = b"more-handshake-crypto";
-    let space = Dest {
+    let space = Target {
         kind: Kind::Handshake,
         dcid: client.to_vec(),
         scid: server.to_vec(),
@@ -168,7 +170,7 @@ fn retries() {
     }
     .write()
     .unwrap();
-    let initial = Dest {
+    let initial = Target {
         kind: Kind::Initial,
         dcid: client.to_vec(),
         scid: server.to_vec(),
@@ -201,7 +203,7 @@ fn spaces() {
     let chosen = [8u8; 32];
     let hello = hello(&offered, &client);
     let (reply, spoken, shared) = reply(&hello, &chosen);
-    let initial = Dest {
+    let initial = Target {
         kind: Kind::Initial,
         dcid: client.to_vec(),
         scid: server.to_vec(),
@@ -219,7 +221,7 @@ fn spaces() {
         handshake.ingest(&packet, client.len()),
         Err(Error::Kind)
     ));
-    let space = Dest {
+    let space = Target {
         kind: Kind::Handshake,
         dcid: client.to_vec(),
         scid: server.to_vec(),
@@ -236,7 +238,7 @@ fn truncated() {
     let server = [3u8; 8];
     let hello = hello(&[9u8; 32], &client);
     let (_, spoken, _) = reply(&hello, &[8u8; 32]);
-    let initial = Dest {
+    let initial = Target {
         kind: Kind::Initial,
         dcid: client.to_vec(),
         scid: server.to_vec(),
@@ -253,7 +255,7 @@ fn overlapping() {
     let client = [2u8; 4];
     let server = [3u8; 8];
     let keys = Initial::new(&original).unwrap().server;
-    let initial = Dest {
+    let initial = Target {
         kind: Kind::Initial,
         dcid: client.to_vec(),
         scid: server.to_vec(),
@@ -279,10 +281,10 @@ fn parameters() {
         }
     }
     let data = found.unwrap();
-    assert_eq!(Params::parse(&data).unwrap(), params(&client));
-    assert!(Params::parse(&data[..2]).is_err());
+    assert_eq!(Transport::parse(&data).unwrap(), params(&client));
+    assert!(Transport::parse(&data[..2]).is_err());
     assert!(matches!(
-        Params::parse(&[0x0a, 0x01, 0x15]),
+        Transport::parse(&[0x0a, 0x01, 0x15]),
         Err(Error::Value)
     ));
 }

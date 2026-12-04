@@ -19,7 +19,7 @@ struct Setup {
     delay: u64,
 }
 
-struct Pair {
+struct Link {
     setup: Setup,
     out: Credit,
     all: Credit,
@@ -30,7 +30,7 @@ struct Pair {
     sent: u64,
 }
 
-impl Pair {
+impl Link {
     fn new(setup: Setup) -> Self {
         Self {
             out: Credit::new(setup.stream),
@@ -123,7 +123,7 @@ fn small(stream: u64, shared: u64) -> Setup {
 
 #[test]
 fn bound() {
-    let (events, ticks) = Pair::new(small(8, 100)).run();
+    let (events, ticks) = Link::new(small(8, 100)).run();
     let expected = vec![
         (0, Event::Sent(4)),
         (1, Event::Sent(4)),
@@ -145,7 +145,7 @@ fn bound() {
 
 #[test]
 fn shared() {
-    let (events, ticks) = Pair::new(small(100, 8)).run();
+    let (events, ticks) = Link::new(small(100, 8)).run();
     let expected = vec![
         (0, Event::Sent(4)),
         (1, Event::Sent(4)),
@@ -167,7 +167,7 @@ fn shared() {
 
 #[test]
 fn quick() {
-    let (events, ticks) = Pair::new(small(1000, 1000)).run();
+    let (events, ticks) = Link::new(small(1000, 1000)).run();
     let sent: Vec<u64> = events
         .iter()
         .filter_map(|(_, event)| match event {
@@ -193,7 +193,7 @@ fn varied() {
             delay: dice.below(6),
         };
         let (size, mtu, rate) = (setup.size, setup.mtu, setup.rate);
-        let (events, ticks) = Pair::new(setup).run();
+        let (events, ticks) = Link::new(setup).run();
         let sent: u64 = events
             .iter()
             .map(|(_, event)| match event {

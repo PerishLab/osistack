@@ -25,7 +25,7 @@ fn ack(largest: u64, first: u64) -> Ack {
     Ack {
         largest,
         delay: 0,
-        first,
+        leading: first,
         ranges: Vec::new(),
         ecn: None,
     }
@@ -46,7 +46,7 @@ fn closes() {
         Seen::Fresh
     );
     let found = control.ack(Space::Handshake, 800).unwrap();
-    assert_eq!((found.largest, found.first), (1, 1));
+    assert_eq!((found.largest, found.leading), (1, 1));
     let keys = Initial::new(&original).unwrap();
     let space = Flight {
         kind: Kind::Initial,
@@ -64,7 +64,7 @@ fn closes() {
     let Frame::Ack(back) = &frames[0] else {
         panic!("not ack");
     };
-    assert_eq!((back.largest, back.first), (1, 1));
+    assert_eq!((back.largest, back.leading), (1, 1));
     control.sent(Space::Handshake, sent(0, 100));
     let out = control.acked(200, Space::Handshake, &ack(0, 0)).unwrap();
     assert_eq!(out.acked.len(), 1);

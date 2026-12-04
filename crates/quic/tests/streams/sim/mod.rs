@@ -2,17 +2,17 @@ mod ledger;
 mod pair;
 
 use crate::support::Dice;
-use pair::{Event, Pair};
+use pair::{Event, Link};
 use quic::{Phase, Stage};
 
-fn settled(pair: &Pair) -> bool {
+fn settled(pair: &Link) -> bool {
     let sender = pair.sending.stage();
     let phase = pair.receiving.phase();
     let gone = sender == Stage::Gone && matches!(phase, Phase::Gone | Phase::Read);
     gone || (sender == Stage::Acked && phase == Phase::Read)
 }
 
-fn run(pair: &mut Pair, ticks: u64) -> Option<u64> {
+fn run(pair: &mut Link, ticks: u64) -> Option<u64> {
     for _ in 0..ticks {
         pair.tick();
     }
@@ -35,7 +35,7 @@ fn aborted() {
     let mut cut = 0;
     for seed in 1..=64 {
         let size = Dice::new(seed + 200).within(1, 4000) as usize;
-        let (mut pair, _) = Pair::new(seed, size);
+        let (mut pair, _) = Link::new(seed, size);
         let ticks = pair.dice.below(60);
         for _ in 0..ticks {
             pair.tick();
@@ -57,7 +57,7 @@ fn stopped() {
     let mut cut = 0;
     for seed in 1..=64 {
         let size = Dice::new(seed + 300).within(1, 4000) as usize;
-        let (mut pair, _) = Pair::new(seed, size);
+        let (mut pair, _) = Link::new(seed, size);
         let ticks = pair.dice.below(60);
         for _ in 0..ticks {
             pair.tick();

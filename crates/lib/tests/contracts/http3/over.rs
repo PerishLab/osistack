@@ -9,7 +9,7 @@ fn pack(keys: &quic::Keys, dcid: &[u8], payload: &[u8]) -> Vec<u8> {
     let written = Number::new(0, None).unwrap();
     let short = Short {
         spin: false,
-        phase: false,
+        phase: quic::Parity::Zero,
         dcid: dcid.to_vec(),
         offset: 0,
     };
@@ -227,7 +227,7 @@ fn farewell() {
     let written = Number::new(1, None).unwrap();
     let short = Short {
         spin: false,
-        phase: false,
+        phase: quic::Parity::Zero,
         dcid: session.client.clone(),
         offset: 0,
     };

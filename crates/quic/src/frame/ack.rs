@@ -13,7 +13,7 @@ pub struct Ecn {
 pub struct Ack {
     pub largest: u64,
     pub delay: u64,
-    pub first: u64,
+    pub leading: u64,
     pub ranges: Vec<(u64, u64)>,
     pub ecn: Option<Ecn>,
 }
@@ -42,7 +42,7 @@ impl Ack {
         let ack = Self {
             largest,
             delay,
-            first,
+            leading: first,
             ranges,
             ecn,
         };
@@ -51,7 +51,7 @@ impl Ack {
     }
 
     pub fn check(&self) -> Result<(), Error> {
-        let mut smallest = self.largest.checked_sub(self.first).ok_or(Error::Value)?;
+        let mut smallest = self.largest.checked_sub(self.leading).ok_or(Error::Value)?;
         for (gap, length) in &self.ranges {
             let top = smallest
                 .checked_sub(*gap)
@@ -68,7 +68,7 @@ impl Ack {
         put(writer, self.largest)?;
         put(writer, self.delay)?;
         put(writer, self.ranges.len() as u64)?;
-        put(writer, self.first)?;
+        put(writer, self.leading)?;
         for (gap, length) in &self.ranges {
             put(writer, *gap)?;
             put(writer, *length)?;

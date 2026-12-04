@@ -1,10 +1,10 @@
-use super::{Param, Params, Side};
+use super::{Param, Side, Transport};
 use crate::error::Error;
 use crate::field::{STREAMS, pack, put, within};
 use crate::frame::Direction;
 use wire::Writer;
 
-impl Params {
+impl Transport {
     pub fn write(&self) -> Result<Vec<u8>, Error> {
         let mut writer = Writer::new();
         let mut seen: Vec<u64> = Vec::new();

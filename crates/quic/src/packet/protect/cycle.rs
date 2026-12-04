@@ -1,11 +1,12 @@
 use super::keys::Keys;
 use super::seal::Opened;
 use crate::error::Error;
+use crate::packet::Parity;
 
 pub struct Cycle {
     current: Keys,
     previous: Option<Keys>,
-    phase: bool,
+    phase: Parity,
 }
 
 impl Cycle {
@@ -13,11 +14,11 @@ impl Cycle {
         Self {
             current: keys,
             previous: None,
-            phase: false,
+            phase: Parity::Zero,
         }
     }
 
-    pub fn phase(&self) -> bool {
+    pub fn phase(&self) -> Parity {
         self.phase
     }
 
@@ -25,13 +26,13 @@ impl Cycle {
         let next = self.current.update()?;
         self.previous = Some(self.current.clone());
         self.current = next;
-        self.phase = !self.phase;
+        self.phase = self.phase.flip();
         Ok(())
     }
 
     pub fn protect(&self, number: u64, header: &[u8], payload: &[u8]) -> Result<Vec<u8>, Error> {
         let first = *header.first().ok_or(Error::Length)?;
-        if first & 0x80 == 0 && (first & 0x04 != 0) != self.phase {
+        if first & 0x80 == 0 && Parity::from(first & 0x04 != 0) != self.phase {
             return Err(Error::Kind);
         }
         self.current.protect(number, header, payload)

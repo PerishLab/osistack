@@ -14,7 +14,7 @@ fn now() -> Time {
         day: 15,
         hour: 12,
         minute: 0,
-        second: 0,
+        seconds: 0,
     }
 }
 

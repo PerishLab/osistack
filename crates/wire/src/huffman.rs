@@ -6,7 +6,7 @@ const LONGEST: usize = 30;
 
 #[derive(Debug, Clone)]
 pub struct Huffman {
-    first: [u32; LONGEST + 1],
+    base: [u32; LONGEST + 1],
     count: [u32; LONGEST + 1],
     start: [usize; LONGEST + 1],
     order: Vec<u16>,
@@ -33,7 +33,7 @@ impl Huffman {
             start[length] = start[length - 1] + count[length - 1] as usize;
         }
         Self {
-            first,
+            base: first,
             count,
             start,
             order,
@@ -99,7 +99,7 @@ impl Huffman {
     }
 
     fn lookup(&self, code: u32, length: usize) -> Option<usize> {
-        let first = *self.first.get(length)?;
+        let first = *self.base.get(length)?;
         let delta = code.checked_sub(first)?;
         if delta >= self.count[length] {
             return None;

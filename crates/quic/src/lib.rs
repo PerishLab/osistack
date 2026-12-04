@@ -5,8 +5,8 @@ mod field;
 mod flow;
 mod frame;
 mod packet;
-mod params;
 mod recovery;
+mod transport;
 
 pub use cid::{Issued, Peers, Refused};
 pub use error::Error;
@@ -19,14 +19,14 @@ pub use frame::{
     Streams,
 };
 pub use packet::{
-    Client, Cycle, Header, Initial, Keys, Kind, Long, Negotiation, Number, Opened, Quota, Retry,
-    Short, Verdict, answer,
+    Client, Cycle, Header, Initial, Keys, Kind, Long, Negotiation, Number, Opened, Parity, Quota,
+    Retry, Short, Verdict, answer,
 };
-pub use params::{Address, Param, Params, Side};
 pub use recovery::{
     Amplify, Arrival, Echo, Fired, GRANULARITY, INITIAL, Idle, Life, MINIMUM, Mark, Marking, Mode,
     Outcome, Path, Probe, Received, Recovery, Reno, Report, Rtt, Seen, Sent, Space, Status,
     Validity, stateless,
 };
+pub use transport::{Address, Param, Side, Transport};
 
 pub const VERSION: u32 = 1;

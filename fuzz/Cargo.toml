@@ -76,8 +76,8 @@ doc = false
 bench = false
 
 [[bin]]
-name = "params"
-path = "fuzz_targets/params.rs"
+name = "transport"
+path = "fuzz_targets/transport.rs"
 test = false
 doc = false
 bench = false

@@ -1,5 +1,5 @@
 use crate::behaviour::Check;
-use crate::common::{Server, client, text};
+use crate::harness::{Server, client, text};
 use h3::{Cache, Defect, Origin};
 use osistack::http::Method;
 

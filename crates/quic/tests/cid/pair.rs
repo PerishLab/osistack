@@ -17,7 +17,7 @@ enum Event {
     Retired(u64),
 }
 
-struct Pair {
+struct Link {
     near: Issued,
     far: Peers,
     down: Vec<(u64, Vec<u8>)>,
@@ -27,7 +27,7 @@ struct Pair {
     limit: u64,
 }
 
-impl Pair {
+impl Link {
     fn new(limit: u64) -> Self {
         Self {
             near: Issued::new(cid(0), limit),
@@ -51,7 +51,7 @@ impl Pair {
     }
 
     fn deliver(&mut self, now: u64, delay: u64) {
-        let due = Pair::drain(&mut self.down, now);
+        let due = Link::drain(&mut self.down, now);
         for bytes in due {
             let (frame, _) = Frame::parse(&bytes).unwrap();
             let Frame::Issue {
@@ -137,7 +137,7 @@ impl Pair {
 
 #[test]
 fn scripted() {
-    let mut pair = Pair::new(2);
+    let mut pair = Link::new(2);
     let script = [
         (Act::Issue(0), Act::Idle),
         (Act::Issue(0), Act::Idle),
@@ -188,7 +188,7 @@ fn shuffled() {
         let mut dice = Dice::new(seed);
         let limit = dice.within(2, 5);
         let delay = dice.below(7);
-        let mut pair = Pair::new(limit);
+        let mut pair = Link::new(limit);
         let mut now = 0;
         while now < 150 {
             let first = pick(&mut dice);

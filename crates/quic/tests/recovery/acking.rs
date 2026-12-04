@@ -58,7 +58,7 @@ fn quiet() {
     got.receive(DATA, arrival(3, 1_000));
     assert_eq!(got.deadline(DATA), Some(26_000));
     let frame = got.frame(DATA, 2_000).unwrap();
-    assert_eq!((frame.largest, frame.first), (3, 3));
+    assert_eq!((frame.largest, frame.leading), (3, 3));
     assert_eq!(got.deadline(DATA), None);
     assert_eq!(got.frame(DATA, 2_000), None);
 }
@@ -150,13 +150,13 @@ fn shape() {
     }
     let frame = got.frame(DATA, 0).unwrap();
     assert_eq!(frame.largest, 9);
-    assert_eq!(frame.first, 0);
+    assert_eq!(frame.leading, 0);
     assert_eq!(frame.ranges, [(1, 1), (1, 2)]);
     assert_eq!(trip(&frame), frame);
     got.receive(DATA, silent(10, 0));
     got.receive(DATA, silent(4, 0));
     let frame = got.frame(DATA, 0).unwrap();
-    assert_eq!((frame.largest, frame.first), (10, 1));
+    assert_eq!((frame.largest, frame.leading), (10, 1));
     assert_eq!(frame.ranges, [(1, 2), (0, 2)]);
     assert_eq!(trip(&frame), frame);
     let mut got = fresh();

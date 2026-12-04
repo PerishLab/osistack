@@ -32,7 +32,7 @@ impl Net {
     }
 }
 
-pub struct Pair {
+pub struct Link {
     pub sending: Sending,
     pub receiving: Receiving,
     pub net: Net,
@@ -50,7 +50,7 @@ pub fn header(piece: &Piece) -> Piece {
     }
 }
 
-impl Pair {
+impl Link {
     pub fn new(seed: u64, size: usize) -> (Self, Vec<u8>) {
         let mut dice = Dice::new(seed);
         let whole = payload(size, seed);
@@ -162,7 +162,7 @@ impl Pair {
 fn lossy() {
     for seed in 1..=64 {
         let size = Dice::new(seed + 100).within(1, 4000) as usize;
-        let (mut pair, whole) = Pair::new(seed, size);
+        let (mut pair, whole) = Link::new(seed, size);
         let mut ticks = 0;
         while pair.sending.stage() != Stage::Acked || pair.receiving.phase() != Phase::Read {
             pair.tick();

@@ -80,7 +80,7 @@ fn pack(keys: &quic::Keys, dcid: &[u8], number: u64, payload: &[u8]) -> Vec<u8> 
     let written = Number::new(number, None).unwrap();
     let short = Short {
         spin: false,
-        phase: false,
+        phase: quic::Parity::Zero,
         dcid: dcid.to_vec(),
         offset: 0,
     };

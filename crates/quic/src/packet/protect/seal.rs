@@ -35,9 +35,15 @@ impl Keys {
         Ok(Mask::new(self.aead, &self.hp)?.mask(&sample))
     }
 
-    pub(super) fn phase(&self, packet: &[u8], offset: usize) -> Result<bool, Error> {
+    pub(super) fn phase(
+        &self,
+        packet: &[u8],
+        offset: usize,
+    ) -> Result<crate::packet::Parity, Error> {
         let mask = self.mask(packet, offset)?;
-        Ok(packet[0] & 0x04 != mask[0] & 0x04)
+        Ok(crate::packet::Parity::from(
+            packet[0] & 0x04 != mask[0] & 0x04,
+        ))
     }
 
     pub fn protect(&self, number: u64, header: &[u8], payload: &[u8]) -> Result<Vec<u8>, Error> {

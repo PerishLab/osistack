@@ -263,7 +263,7 @@ fn scheme() {
         day: 15,
         hour: 12,
         minute: 0,
-        second: 0,
+        seconds: 0,
     };
     assert_eq!(
         Chain::build(&leaf, &[inter.cert()], &held, now).unwrap_err(),

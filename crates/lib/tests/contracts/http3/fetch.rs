@@ -1,7 +1,7 @@
 #[path = "peer.rs"]
 mod peer;
 
-use crate::common::certs;
+use crate::harness::certs;
 use osistack::http::{Method, Uri};
 use osistack::{Client, Http3, command};
 use peer::serve;

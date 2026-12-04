@@ -7,21 +7,21 @@ const PLAIN: &str = "d9313225f88406e5a55909c5aff5269a86a7a9531534f7da2e4c303d8a3
 const AAD: &str = "feedfacedeadbeeffeedfacedeadbeefabaddad2";
 const NONCE: &str = "cafebabefacedbaddecaf888";
 
-struct Known {
+struct Vector {
     aead: Aead,
     key: &'static str,
     cipher: &'static str,
     tag: &'static str,
 }
 
-const GCM: [Known; 2] = [
-    Known {
+const GCM: [Vector; 2] = [
+    Vector {
         aead: Aead::Aes128,
         key: "feffe9928665731c6d6a8f9467308308",
         cipher: "42831ec2217774244b7221b784d0d49ce3aa212f2c02a4e035c17e2329aca12e21d514b25466931c7d8f6a5aac84aa051ba30b396a0aac973d58e091",
         tag: "5bc94fbc3221a5db94fae95ae7121a47",
     },
-    Known {
+    Vector {
         aead: Aead::Aes256,
         key: "feffe9928665731c6d6a8f9467308308feffe9928665731c6d6a8f9467308308",
         cipher: "522dc1f099567d07f47f37a32a84427d643a8cdcbfe5c0c97598a2bd2555d1aa8cb08e48590dbb3da7b08b1056828838c5f61e6393ba7a0abcc9f662",
@@ -55,7 +55,7 @@ fn chacha() -> Rfc8439 {
 #[test]
 fn gcm() {
     for known in GCM {
-        let Known {
+        let Vector {
             aead,
             key,
             cipher,

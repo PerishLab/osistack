@@ -1,7 +1,7 @@
 #[allow(dead_code)]
-mod common;
+mod harness;
 
-use common::{Server, client, text};
+use harness::{Server, client, text};
 use osistack::Roots;
 use osistack::http::{Method, Uri};
 use osistack::{Error, applied, command};
@@ -117,11 +117,11 @@ fn split() {
 
 #[test]
 fn differing() {
-    if !common::outside::present() {
+    if !harness::outside::present() {
         return;
     }
-    let issued = common::outside::minted();
-    let server = common::outside::serving(&issued.cert, &issued.key);
+    let issued = harness::outside::minted();
+    let server = harness::outside::serving(&issued.cert, &issued.key);
     let mut client = client();
     let text = fs::read_to_string(&issued.cert).unwrap();
     client.roots = Roots::pem(&text).unwrap();
@@ -155,11 +155,11 @@ fn smoking() {
 #[test]
 #[ignore = "nghttpd"]
 fn peering() {
-    if !common::httpd::present() {
+    if !harness::httpd::present() {
         return;
     }
-    let issued = common::outside::minted();
-    let server = common::httpd::hosted(&issued);
+    let issued = harness::outside::minted();
+    let server = harness::httpd::hosted(&issued);
     let mut client = client();
     let text = fs::read_to_string(&issued.cert).unwrap();
     client.roots = Roots::pem(&text).unwrap();

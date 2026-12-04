@@ -14,7 +14,7 @@ pub(crate) struct Parsed {
     pub(crate) written: Option<String>,
     pub(crate) extra: Vec<Field>,
     pub(crate) retry: u32,
-    pub(crate) noproxy: Option<String>,
+    pub(crate) bypass: Option<String>,
     pub(crate) proxy: Option<Uri>,
     pub(crate) follow: bool,
     pub(crate) head: bool,
@@ -41,7 +41,7 @@ impl Parsed {
             written: None,
             extra: Vec::new(),
             retry: 0,
-            noproxy: None,
+            bypass: None,
             proxy: None,
             follow: false,
             head: false,
@@ -89,7 +89,7 @@ impl Parsed {
                 Ok(at + 2)
             }
             "--noproxy" => {
-                self.noproxy = Some(needed(args, at)?.to_owned());
+                self.bypass = Some(needed(args, at)?.to_owned());
                 Ok(at + 2)
             }
             "-x" | "--proxy" => {

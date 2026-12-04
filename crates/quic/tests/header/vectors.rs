@@ -96,7 +96,7 @@ fn short() {
     let data = fill(&head, 1 + 3 + 17);
     let expected = Short {
         spin: false,
-        phase: false,
+        phase: quic::Parity::Zero,
         dcid: Vec::new(),
         offset: 1,
     };

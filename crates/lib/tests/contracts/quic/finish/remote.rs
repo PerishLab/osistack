@@ -45,7 +45,7 @@ fn protect(keys: &quic::Keys, dcid: &[u8], payload: &[u8]) -> Vec<u8> {
     let number = Number::new(0, None).unwrap();
     let short = Short {
         spin: false,
-        phase: false,
+        phase: quic::Parity::Zero,
         dcid: dcid.to_vec(),
         offset: 0,
     };

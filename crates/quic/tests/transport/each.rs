@@ -1,5 +1,5 @@
 use crate::support::*;
-use quic::{Direction, Param, Params, Side};
+use quic::{Direction, Param, Side, Transport};
 
 #[test]
 fn identifiers() {
@@ -96,18 +96,18 @@ fn order() {
 
 #[test]
 fn nothing() {
-    assert_eq!(Params::parse(&[]).unwrap().list, vec![]);
-    assert_eq!(Params::default().write().unwrap(), Vec::<u8>::new());
+    assert_eq!(Transport::parse(&[]).unwrap().list, vec![]);
+    assert_eq!(Transport::default().write().unwrap(), Vec::<u8>::new());
 }
 
 #[test]
 fn padded() {
-    let found = Params::parse(&hex("01 04 80000001")).unwrap();
+    let found = Transport::parse(&hex("01 04 80000001")).unwrap();
     assert_eq!(found.list, vec![Param::Idle(1)]);
     assert_eq!(found.write().unwrap(), hex("01 01 01"));
-    let wide = Params::parse(&hex("04 08 c000000000000005")).unwrap();
+    let wide = Transport::parse(&hex("04 08 c000000000000005")).unwrap();
     assert_eq!(wide.list, vec![Param::Data(5)]);
     assert_eq!(wide.write().unwrap(), hex("04 01 05"));
-    let two = Params::parse(&hex("05 02 4005")).unwrap();
+    let two = Transport::parse(&hex("05 02 4005")).unwrap();
     assert_eq!(two.write().unwrap(), hex("05 01 05"));
 }

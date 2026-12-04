@@ -1,4 +1,4 @@
-use quic::{Frame, Header, Initial, Opening, Param, Params, Retry};
+use quic::{Frame, Header, Initial, Opening, Param, Retry, Transport};
 use tls::{Extension, Hello, Kind, Message, Share};
 
 fn share() -> Share {
@@ -8,8 +8,8 @@ fn share() -> Share {
     }
 }
 
-fn params(scid: &[u8]) -> Params {
-    Params {
+fn params(scid: &[u8]) -> Transport {
+    Transport {
         list: vec![Param::Idle(30_000), Param::Source(scid.to_vec())],
     }
 }
@@ -69,7 +69,7 @@ fn writes() {
         .iter()
         .find(|item| item.kind == 0x39)
         .unwrap();
-    assert_eq!(Params::parse(&found.data).unwrap(), params(&scid));
+    assert_eq!(Transport::parse(&found.data).unwrap(), params(&scid));
 }
 
 #[test]

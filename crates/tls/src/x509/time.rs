@@ -8,7 +8,7 @@ pub struct Time {
     pub day: u8,
     pub hour: u8,
     pub minute: u8,
-    pub second: u8,
+    pub seconds: u8,
 }
 
 fn leap(year: u32) -> bool {
@@ -73,7 +73,7 @@ impl Time {
             day: day as u8,
             hour: hour as u8,
             minute: minute as u8,
-            second: second as u8,
+            seconds: second as u8,
         })
     }
 
@@ -112,7 +112,7 @@ impl Time {
             day: (day + 1) as u8,
             hour,
             minute,
-            second,
+            seconds: second,
         }
     }
 
@@ -126,6 +126,6 @@ impl Time {
         let within = cycle * 365 + cycle / 4 - cycle / 100 + day;
         let days = era * 146_097 + within - 719_468;
         let clock = i64::from(self.hour) * 3600 + i64::from(self.minute) * 60;
-        days * 86_400 + clock + i64::from(self.second)
+        days * 86_400 + clock + i64::from(self.seconds)
     }
 }

@@ -221,7 +221,7 @@ fn zeroes() {
 }
 
 #[test]
-fn fourbytes() {
+fn quad() {
     let wire = [&[4u8, 0x84, 1, 0, 0, 0][..], &vec![0u8; 1 << 24]].concat();
     assert_eq!(read(&wire).unwrap().1.len(), 1 << 24);
 }

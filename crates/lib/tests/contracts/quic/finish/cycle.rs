@@ -62,7 +62,7 @@ fn loopback() {
     far.advance().unwrap();
     reply.advance().unwrap();
     back.advance().unwrap();
-    assert!(near.phase());
+    assert_eq!(near.phase(), quic::Parity::One);
     let late = client.open().unwrap();
     assert_eq!(late, 4);
     assert_eq!(client.write(late, b"more").unwrap(), 4);

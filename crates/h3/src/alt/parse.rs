@@ -122,12 +122,12 @@ fn authority(content: &[u8], origin: &Origin) -> Result<(String, u16), Defect> {
 }
 
 #[derive(Default)]
-struct Params {
+struct Qualifiers {
     ma: Option<u64>,
     persist: Option<bool>,
 }
 
-impl Params {
+impl Qualifiers {
     fn age(&mut self, value: &[u8]) -> Result<(), Defect> {
         let text = std::str::from_utf8(value).map_err(|_| Defect::Age)?;
         let found = number(text).ok_or(Defect::Age)?;
@@ -160,7 +160,7 @@ fn alternative(item: &str, origin: &Origin) -> Result<Alternative, Defect> {
         return Err(Defect::Syntax);
     }
     let (host, port) = authority(&scan.quoted()?, origin)?;
-    let mut params = Params::default();
+    let mut params = Qualifiers::default();
     loop {
         scan.blank();
         if scan.done() {
