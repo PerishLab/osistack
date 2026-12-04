@@ -118,7 +118,7 @@ fn writing() {
 fn ids() {
     let short = Short {
         spin: false,
-        phase: false,
+        phase: quic::Parity::Zero,
         dcid: vec![0; 21],
         offset: 0,
     };
@@ -160,7 +160,7 @@ fn numbers() {
         assert_eq!(long(Kind::Initial).write(&bad), Err(Error::Number));
         let short = Short {
             spin: false,
-            phase: false,
+            phase: quic::Parity::Zero,
             dcid: Vec::new(),
             offset: 0,
         };

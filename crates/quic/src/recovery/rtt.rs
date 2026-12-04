@@ -7,7 +7,7 @@ pub struct Rtt {
     smooth: u64,
     vary: u64,
     floor: u64,
-    first: Option<u64>,
+    sampled: Option<u64>,
 }
 
 impl Default for Rtt {
@@ -23,14 +23,14 @@ impl Rtt {
             smooth: INITIAL,
             vary: INITIAL / 2,
             floor: 0,
-            first: None,
+            sampled: None,
         }
     }
 
     pub fn update(&mut self, now: u64, latest: u64, delay: u64) {
         self.latest = latest;
-        if self.first.is_none() {
-            self.first = Some(now);
+        if self.sampled.is_none() {
+            self.sampled = Some(now);
             self.floor = latest;
             self.smooth = latest;
             self.vary = latest / 2;
@@ -64,6 +64,6 @@ impl Rtt {
     }
 
     pub fn first(&self) -> Option<u64> {
-        self.first
+        self.sampled
     }
 }

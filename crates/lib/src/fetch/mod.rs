@@ -52,7 +52,7 @@ pub fn driven(mut client: Client, args: &[&str]) -> Result<Applied, Error> {
     if let Some(via) = taken.proxy {
         client.via = Some(via);
     }
-    if let Some(list) = taken.noproxy.as_deref()
+    if let Some(list) = taken.bypass.as_deref()
         && bypass(uri.host(), list)
     {
         client.via = None;

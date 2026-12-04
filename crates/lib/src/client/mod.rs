@@ -31,7 +31,7 @@ pub struct Client {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Http3 {
-    Off,
+    Disabled,
     Prefer,
     Only,
 }
@@ -55,7 +55,7 @@ impl Default for Client {
             extra: Vec::new(),
             via: None,
             follow: true,
-            http3: Http3::Off,
+            http3: Http3::Disabled,
             alts: Arc::new(Mutex::new(Cache::new(8))),
         }
     }
@@ -105,7 +105,7 @@ impl Client {
             return Err(Error::Scheme);
         }
         let method = Method::new("CONNECT")?;
-        Clock::new(self).issue(method, uri, b"", &hostport(uri))
+        Clock::new(self).issue(method, uri, b"", &endpoint(uri))
     }
 
     pub(crate) fn fields(
@@ -116,7 +116,7 @@ impl Client {
         close: bool,
     ) -> Result<Vec<Field>, Error> {
         let host = if method.text() == "CONNECT" {
-            hostport(uri)
+            endpoint(uri)
         } else {
             uri.authority()
         };
@@ -186,7 +186,7 @@ pub(crate) fn located(uri: &Uri) -> String {
     )
 }
 
-fn hostport(uri: &Uri) -> String {
+fn endpoint(uri: &Uri) -> String {
     let host = uri.host();
     let host = if host.contains(':') {
         format!("[{host}]")
@@ -202,7 +202,7 @@ mod tests {
 
     #[test]
     fn preference() {
-        assert_eq!(Client::default().http3, Http3::Off);
+        assert_eq!(Client::default().http3, Http3::Disabled);
         let prefer = Client {
             http3: Http3::Prefer,
             ..Client::default()
@@ -213,6 +213,6 @@ mod tests {
             ..Client::default()
         };
         assert_eq!(only.http3, Http3::Only);
-        assert_ne!(Http3::Off, Http3::Only);
+        assert_ne!(Http3::Disabled, Http3::Only);
     }
 }

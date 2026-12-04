@@ -105,7 +105,7 @@ fn halving() {
 }
 
 #[test]
-fn blackhole() {
+fn dropped() {
     let mut link = Link::new();
     link.round(0, &[]);
     link.round(101_000, &[]);

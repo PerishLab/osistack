@@ -80,7 +80,7 @@ fn fragment() {
 }
 
 #[test]
-fn userinfo() {
+fn credentials() {
     for text in [
         "http://user@example.com/",
         "http://user:pass@example.com/",

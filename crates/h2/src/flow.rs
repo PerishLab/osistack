@@ -7,15 +7,15 @@ pub const INITIAL: u32 = 65_535;
 const LIMIT: i64 = MASK as i64;
 
 #[derive(Debug, Clone, Copy)]
-struct Pair {
+struct Window {
     out: i64,
     inn: i64,
 }
 
 #[derive(Debug, Clone)]
 pub struct Flow {
-    connection: Pair,
-    streams: BTreeMap<u32, Pair>,
+    connection: Window,
+    streams: BTreeMap<u32, Window>,
     ours: i64,
     theirs: i64,
 }
@@ -30,7 +30,7 @@ impl Flow {
     pub fn new() -> Self {
         let start = i64::from(INITIAL);
         Self {
-            connection: Pair {
+            connection: Window {
                 out: start,
                 inn: start,
             },
@@ -51,7 +51,7 @@ impl Flow {
     }
 
     pub fn open(&mut self, stream: u32) {
-        let pair = Pair {
+        let pair = Window {
             out: self.theirs,
             inn: self.ours,
         };
@@ -171,7 +171,7 @@ impl Flow {
         Ok(value)
     }
 
-    fn pair(&self, stream: u32) -> Option<Pair> {
+    fn pair(&self, stream: u32) -> Option<Window> {
         match stream {
             0 => Some(self.connection),
             _ => self.streams.get(&stream).copied(),

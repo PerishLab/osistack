@@ -19,7 +19,7 @@ const NIL: &[u8] = &[NULL, 0x00];
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Algorithm {
     pub id: Oid,
-    pub params: Option<Vec<u8>>,
+    pub parameters: Option<Vec<u8>>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -54,19 +54,19 @@ impl Algorithm {
         top.finish()?;
         let mut der = Der::new(content);
         let id = Oid::parse(der.expect(OID)?)?;
-        let params = if der.done() {
+        let parameters = if der.done() {
             None
         } else {
             let (_, _, raw) = der.raw()?;
             Some(raw.to_vec())
         };
         der.finish()?;
-        Ok(Self { id, params })
+        Ok(Self { id, parameters })
     }
 
     pub fn scheme(&self) -> Scheme {
-        let nil = self.params.as_deref() == Some(NIL);
-        let none = self.params.is_none();
+        let nil = self.parameters.as_deref() == Some(NIL);
+        let none = self.parameters.is_none();
         match (self.id.bytes(), nil, none) {
             (RSA256, true, _) => Scheme::Rsa256,
             (RSA384, true, _) => Scheme::Rsa384,
@@ -118,7 +118,7 @@ fn point(curve: Curve, data: &[u8]) -> Result<Public, Flaw> {
 }
 
 fn curved(algorithm: Algorithm, data: &[u8]) -> Result<Public, Flaw> {
-    let params = algorithm.params.clone().ok_or(Flaw::Value)?;
+    let params = algorithm.parameters.clone().ok_or(Flaw::Value)?;
     let mut der = Der::new(&params);
     let (tag, content) = der.read()?;
     der.finish()?;
@@ -144,7 +144,7 @@ impl Public {
             return Err(Flaw::Value);
         }
         match algorithm.id.bytes() {
-            RSA if algorithm.params.as_deref() == Some(NIL) => rsa(data),
+            RSA if algorithm.parameters.as_deref() == Some(NIL) => rsa(data),
             RSA => Err(Flaw::Value),
             EC => curved(algorithm, data),
             _ => Ok(Public::Other(algorithm, data.to_vec())),

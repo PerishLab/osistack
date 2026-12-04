@@ -14,7 +14,7 @@ fn rfcrsa() {
         (432, 3, &[2][..])
     );
     assert_eq!(cert.algorithm.scheme(), Scheme::Rsa256);
-    assert_eq!(cert.algorithm.params, Some(vec![5, 0]));
+    assert_eq!(cert.algorithm.parameters, Some(vec![5, 0]));
     assert_eq!(cert.outer, cert.algorithm);
     assert_eq!(shape(&cert.issuer), ["2.5.4.3/13/rsa"]);
     assert_eq!(cert.subject, cert.issuer);
@@ -59,7 +59,7 @@ fn rfcec() {
         (306, 3, &[7][..])
     );
     assert_eq!(cert.algorithm.scheme(), Scheme::Ecdsa256);
-    assert_eq!(cert.algorithm.params, None);
+    assert_eq!(cert.algorithm.parameters, None);
     assert_eq!(shape(&cert.subject), ["2.5.4.3/13/ecdsa256"]);
     assert_eq!(cert.from, when((2016, 7, 30), (1, 24, 0)));
     assert_eq!(

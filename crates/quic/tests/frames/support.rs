@@ -67,7 +67,7 @@ pub fn ack(largest: u64, delay: u64, first: u64, ranges: &[(u64, u64)]) -> Ack {
     Ack {
         largest,
         delay,
-        first,
+        leading: first,
         ranges: ranges.to_vec(),
         ecn: None,
     }

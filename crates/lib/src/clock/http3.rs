@@ -26,7 +26,7 @@ pub(crate) fn first(
     body: &[u8],
 ) -> Result<Option<Response>, Error> {
     match clock.client.http3 {
-        crate::client::Http3::Off => {
+        crate::client::Http3::Disabled => {
             if clock.client.offered(uri.host(), uri.port()).is_none() {
                 return Ok(None);
             }
@@ -89,7 +89,7 @@ fn stream(session: &mut Session, id: u64, data: &[u8], fin: bool) -> Result<(), 
     let written = Number::new(session.sent, None)?;
     let short = Short {
         spin: false,
-        phase: false,
+        phase: quic::Parity::Zero,
         dcid: session.dcid.clone(),
         offset: 0,
     };

@@ -7,7 +7,7 @@ const THRESHOLD: u64 = 3;
 
 fn spans(ack: &Ack) -> Vec<(u64, u64)> {
     let mut high = ack.largest;
-    let mut low = high - ack.first;
+    let mut low = high - ack.leading;
     let mut out = vec![(low, high)];
     for (gap, length) in &ack.ranges {
         high = low - gap - 2;

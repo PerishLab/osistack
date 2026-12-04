@@ -65,9 +65,9 @@ fn early() {
 fn malformed() {
     let connection = ready(&[]);
     let codec = connection.inbound();
-    let mut onstream = vec![0, 0, 8, 6, 0, 0, 0, 0, 1];
-    onstream.extend(A);
-    assert_eq!(codec.decode(&onstream), Err(Error::Stream));
+    let mut framed = vec![0, 0, 8, 6, 0, 0, 0, 0, 1];
+    framed.extend(A);
+    assert_eq!(codec.decode(&framed), Err(Error::Stream));
     let mut short = vec![0, 0, 7, 6, 0, 0, 0, 0, 0];
     short.extend(&A[..7]);
     assert_eq!(codec.decode(&short), Err(Error::Length));

@@ -1,5 +1,5 @@
 use crate::support::*;
-use quic::{Direction, Error, Param, Params, Side};
+use quic::{Direction, Error, Param, Side, Transport};
 
 #[test]
 fn lengths() {
@@ -14,7 +14,7 @@ fn lengths() {
 fn payload() {
     fails("03 02 44af", Error::Value);
     fails("03 01 00", Error::Value);
-    assert!(Params::parse(&hex("03 02 44b0")).is_ok());
+    assert!(Transport::parse(&hex("03 02 44b0")).is_ok());
 }
 
 #[test]
@@ -22,26 +22,26 @@ fn streams() {
     fails("08 08 d000000000000001", Error::Value);
     fails("09 08 d000000000000001", Error::Value);
     fails("08 08 ffffffffffffffff", Error::Value);
-    assert!(Params::parse(&hex("09 08 d000000000000000")).is_ok());
+    assert!(Transport::parse(&hex("09 08 d000000000000000")).is_ok());
 }
 
 #[test]
 fn exponent() {
     fails("0a 01 15", Error::Value);
-    assert!(Params::parse(&hex("0a 01 14")).is_ok());
+    assert!(Transport::parse(&hex("0a 01 14")).is_ok());
 }
 
 #[test]
 fn delay() {
     fails("0b 04 80004000", Error::Value);
-    assert!(Params::parse(&hex("0b 02 7fff")).is_ok());
+    assert!(Transport::parse(&hex("0b 02 7fff")).is_ok());
 }
 
 #[test]
 fn limit() {
     fails("0e 01 01", Error::Value);
     fails("0e 01 00", Error::Value);
-    assert!(Params::parse(&hex("0e 01 02")).is_ok());
+    assert!(Transport::parse(&hex("0e 01 02")).is_ok());
 }
 
 #[test]
@@ -113,9 +113,13 @@ fn prefixes() {
     ];
     for text in texts {
         let bytes = hex(text);
-        assert!(Params::parse(&bytes).is_ok(), "{text}");
+        assert!(Transport::parse(&bytes).is_ok(), "{text}");
         for size in 1..bytes.len() {
-            assert_eq!(Params::parse(&bytes[..size]), Err(cut()), "{text} {size}");
+            assert_eq!(
+                Transport::parse(&bytes[..size]),
+                Err(cut()),
+                "{text} {size}"
+            );
         }
     }
 }
@@ -124,7 +128,7 @@ fn prefixes() {
 fn boundaries() {
     let bytes = hex("04 01 05 01 01 06 0c 00");
     let found: Vec<usize> = (0..=bytes.len())
-        .filter(|size| Params::parse(&bytes[..*size]).is_ok())
+        .filter(|size| Transport::parse(&bytes[..*size]).is_ok())
         .collect();
     assert_eq!(found, vec![0, 3, 6, 8]);
 }

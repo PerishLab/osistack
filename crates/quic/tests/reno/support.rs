@@ -59,7 +59,7 @@ pub fn frame(seen: &BTreeSet<u64>) -> Ack {
     Ack {
         largest: high,
         delay: 0,
-        first: high - low,
+        leading: high - low,
         ranges,
         ecn: None,
     }
@@ -88,7 +88,7 @@ pub fn reply(largest: u64, first: u64, ecn: Option<Ecn>) -> Ack {
     Ack {
         largest,
         delay: 0,
-        first,
+        leading: first,
         ranges: Vec::new(),
         ecn,
     }

@@ -170,7 +170,7 @@ fn refused() {
 }
 
 #[test]
-fn holdback() {
+fn deferred() {
     let mut sending = Sending::new(100);
     sending.write(b"abcd");
     sending.finish();

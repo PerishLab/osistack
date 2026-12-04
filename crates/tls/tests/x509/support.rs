@@ -188,7 +188,7 @@ pub fn when(date: (u16, u8, u8), clock: (u8, u8, u8)) -> Time {
         day: date.2,
         hour: clock.0,
         minute: clock.1,
-        second: clock.2,
+        seconds: clock.2,
     }
 }
 

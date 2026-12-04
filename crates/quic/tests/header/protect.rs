@@ -9,35 +9,35 @@ const SERVERHEAD: &str = "c1000000010008f067a5502a4262b50040750001";
 const SECRET: &str = "9ac312a7f877468ebe69422748ad00a15443f18203a07d6060f688f30f21632b";
 const SHORTPACKET: &str = "4cfe4189655e5cd55c41f69080575d7999c25a5bfb";
 
-struct Known {
+struct Vector {
     secret: &'static str,
     key: &'static str,
     iv: &'static str,
     hp: &'static str,
 }
 
-const CLIENT: Known = Known {
+const CLIENT: Vector = Vector {
     secret: "c00cf151ca5be075ed0ebfb5c80323c42d6b7db67881289af4008f1f6c357aea",
     key: "1f369613dd76d5467730efcbe3b1a22d",
     iv: "fa044b2f42a3fd3b46fb255c",
     hp: "9f50449e04a0e810283a1e9933adedd2",
 };
 
-const SERVER: Known = Known {
+const SERVER: Vector = Vector {
     secret: "3c199828fd139efd216c155ad844cc81fb82fa8d7446fa7d78be803acdda951b",
     key: "cf3a5331653c364c88f0f379b6067e37",
     iv: "0ac1493ca1905853b0bba03e",
     hp: "c206b8d9b9f0f37644430b490eeaa314",
 };
 
-const SHORT: Known = Known {
+const SHORT: Vector = Vector {
     secret: SECRET,
     key: "c6d98ff3441c3fe1b2182094f69caa2ed4b716b65488960a7a984979fb23e1c8",
     iv: "e0459b3474bdd0e44a41c144",
     hp: "25a282b9e82f06f21f488917a4fc8f1b73573685608597d0efcb076b0ab7a7a4",
 };
 
-fn known(keys: &Keys, want: &Known) {
+fn known(keys: &Keys, want: &Vector) {
     assert_eq!(keys.secret(), hex(want.secret));
     assert_eq!(keys.key(), hex(want.key));
     assert_eq!(keys.iv(), hex(want.iv));

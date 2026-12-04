@@ -131,7 +131,7 @@ fn unknown() {
         panic!("other");
     };
     assert_eq!(algorithm.id.bytes(), EC);
-    assert_eq!(algorithm.params, Some(oid(&k1)));
+    assert_eq!(algorithm.parameters, Some(oid(&k1)));
     assert_eq!(data, sized(65));
     assert_eq!(curved(&k1, &[]).unwrap(), Public::Other(algorithm, vec![]));
 }
@@ -153,7 +153,7 @@ fn params() {
     let Ok(Public::Other(algorithm, _)) = keyed(Some(&explicit)) else {
         panic!("explicit");
     };
-    assert_eq!(algorithm.params, Some(explicit));
+    assert_eq!(algorithm.parameters, Some(explicit));
     assert_eq!(
         keyed(Some(&[&oid(P256)[..], &[5, 0]].concat())),
         Err(Flaw::Trailing)
@@ -176,7 +176,7 @@ fn foreign() {
         panic!("other");
     };
     assert_eq!(
-        (algorithm.id.bytes(), algorithm.params, data),
+        (algorithm.id.bytes(), algorithm.parameters, data),
         (&ed[..], None, vec![1; 32])
     );
     let loose = Parts {

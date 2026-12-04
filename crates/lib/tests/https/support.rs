@@ -1,6 +1,6 @@
 #[allow(dead_code, unused_imports)]
-#[path = "../common/mod.rs"]
-mod common;
+#[path = "../harness/mod.rs"]
+mod harness;
 #[allow(dead_code)]
 #[path = "../contracts/tls/peer.rs"]
 mod peer;
@@ -16,8 +16,8 @@ use std::net::{TcpListener, TcpStream};
 use std::thread::{self, JoinHandle};
 use std::time::Duration;
 
-pub(crate) use common::certs;
 pub(crate) use crypto::Aead;
+pub(crate) use harness::certs;
 pub(crate) use osistack::{Roots, command, driven};
 pub(crate) use peer::{Held, Waiting, answer, frame, mint, spoken};
 pub(crate) use tls::{Content, Hello, Kind, Layer, Message, Place, Record, Share, Typed};

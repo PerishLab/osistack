@@ -1,4 +1,4 @@
-use quic::{Address, Error, Param, Params};
+use quic::{Address, Error, Param, Transport};
 
 pub fn hex(text: &str) -> Vec<u8> {
     let clean: String = text.split_whitespace().collect();
@@ -45,13 +45,13 @@ pub const TOKEN: &str = "00112233445566778899aabbccddeeff";
 
 pub fn same(text: &str, params: &[Param]) {
     let bytes = hex(text);
-    let found = Params::parse(&bytes).unwrap();
+    let found = Transport::parse(&bytes).unwrap();
     assert_eq!(found.list, params, "{text}");
     assert_eq!(found.write().unwrap(), bytes, "{text}");
 }
 
 pub fn fails(text: &str, error: Error) {
-    assert_eq!(Params::parse(&hex(text)), Err(error), "{text}");
+    assert_eq!(Transport::parse(&hex(text)), Err(error), "{text}");
 }
 
 pub fn cut() -> Error {
@@ -59,7 +59,7 @@ pub fn cut() -> Error {
 }
 
 pub fn write(list: Vec<Param>) -> Result<Vec<u8>, Error> {
-    Params { list }.write()
+    Transport { list }.write()
 }
 
 pub fn address(cid: &[u8]) -> Address {

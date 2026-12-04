@@ -1,7 +1,7 @@
 #[allow(dead_code)]
-mod common;
+mod harness;
 
-use common::{Server, client, text};
+use harness::{Server, client, text};
 use osistack::Error;
 use osistack::http::{Method, Uri};
 use std::io::{Read, Write};

@@ -1,6 +1,6 @@
 use crate::data::*;
 use crate::support::*;
-use quic::{Direction, Param, Params, Side};
+use quic::{Direction, Param, Side, Transport};
 
 #[test]
 fn client() {
@@ -19,7 +19,7 @@ fn client() {
         Param::Source(hex("8394c8f03e515708")),
         Param::Window(Side::Remote, 65535),
     ];
-    let found = Params::parse(bytes).unwrap();
+    let found = Transport::parse(bytes).unwrap();
     assert_eq!(found.list, expected);
     assert_eq!(found.write().unwrap(), bytes);
 }

@@ -1,8 +1,8 @@
 #![no_main]
 
 use libfuzzer_sys::fuzz_target;
-use quic::Params;
+use quic::Transport;
 
 fuzz_target!(|data: &[u8]| {
-    let _ = Params::parse(data);
+    let _ = Transport::parse(data);
 });

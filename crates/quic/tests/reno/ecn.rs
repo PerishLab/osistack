@@ -101,7 +101,7 @@ fn excess() {
 }
 
 #[test]
-fn overcount() {
+fn inflated() {
     let mut marking = armed(2, 2);
     let report = marking.acked(DATA, &reply(1, 1, only(3)));
     assert_eq!(report.status, Status::Failed);

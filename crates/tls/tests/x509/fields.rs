@@ -124,7 +124,7 @@ fn scheme(id: &[u8], params: Option<&[u8]>) -> (Scheme, Option<Vec<u8>>) {
         ..Parts::base()
     };
     let cert = parts.parse().unwrap();
-    (cert.algorithm.scheme(), cert.algorithm.params)
+    (cert.algorithm.scheme(), cert.algorithm.parameters)
 }
 
 fn arc(last: u8) -> Vec<u8> {

@@ -35,11 +35,11 @@ pub enum Param {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct Params {
+pub struct Transport {
     pub list: Vec<Param>,
 }
 
-impl Params {
+impl Transport {
     pub fn parse(bytes: &[u8]) -> Result<Self, Error> {
         let mut reader = Cursor::new(bytes);
         let mut list: Vec<Param> = Vec::new();

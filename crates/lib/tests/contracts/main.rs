@@ -1,8 +1,8 @@
 mod behaviour;
-#[path = "../common/mod.rs"]
-#[allow(dead_code)]
-mod common;
 mod flow;
+#[path = "../harness/mod.rs"]
+#[allow(dead_code)]
+mod harness;
 mod http2;
 mod http3;
 mod quic;

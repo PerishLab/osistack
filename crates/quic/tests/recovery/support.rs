@@ -44,7 +44,7 @@ pub fn ack(largest: u64, first: u64) -> Ack {
     Ack {
         largest,
         delay: 0,
-        first,
+        leading: first,
         ranges: Vec::new(),
         ecn: None,
     }

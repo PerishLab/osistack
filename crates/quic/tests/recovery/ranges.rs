@@ -8,7 +8,7 @@ fn spans() {
     let frame = Ack {
         largest: 9,
         delay: 0,
-        first: 1,
+        leading: 1,
         ranges: vec![(2, 1)],
         ecn: None,
     };
@@ -25,7 +25,7 @@ fn multiple() {
     let frame = Ack {
         largest: 11,
         delay: 0,
-        first: 0,
+        leading: 0,
         ranges: vec![(0, 0), (1, 1)],
         ecn: None,
     };
@@ -176,7 +176,7 @@ fn refused() {
     let mut recovery = client();
     burst(&mut recovery, Space::Data, 4, 0);
     let mut bad = ack(3, 0);
-    bad.first = 4;
+    bad.leading = 4;
     assert_eq!(recovery.acked(500, Space::Data, &bad), Err(Error::Value));
     bad = ack(3, 0);
     bad.ranges.push((8, 0));

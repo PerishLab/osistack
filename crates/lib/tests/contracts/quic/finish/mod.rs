@@ -13,12 +13,12 @@ use crate::tls::{mint, spoken};
 use crypto::{Aead, Group, Hash};
 use quic::{
     Applied, Flight, Frame, Handshake, Header, Hearing, Initial, Kind, Number, Opening, Param,
-    Params, Short,
+    Short, Transport,
 };
 use tls::{Extension, Hello, Message, Share};
 
-pub(super) fn params(scid: &[u8]) -> Params {
-    Params {
+pub(super) fn params(scid: &[u8]) -> Transport {
+    Transport {
         list: vec![Param::Idle(30_000), Param::Source(scid.to_vec())],
     }
 }
@@ -134,7 +134,7 @@ fn finishes() {
     let number = Number::new(0, None).unwrap();
     let short = Short {
         spin: false,
-        phase: false,
+        phase: quic::Parity::Zero,
         dcid: server.to_vec(),
         offset: 0,
     };

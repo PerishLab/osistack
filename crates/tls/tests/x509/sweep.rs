@@ -159,7 +159,7 @@ fn clocks() {
                     time.day,
                     time.hour,
                     time.minute,
-                    time.second
+                    time.seconds
                 )
                 .as_bytes(),
             );

@@ -120,7 +120,7 @@ pub fn mint(host: &str) -> Held {
             day: 15,
             hour: 12,
             minute: 0,
-            second: 0,
+            seconds: 0,
         },
         protocol: None,
     }

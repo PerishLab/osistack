@@ -28,7 +28,7 @@ fn build(dice: &mut Dice) -> Ack {
     Ack {
         largest,
         delay: dice.next() % 1_000,
-        first,
+        leading: first,
         ranges,
         ecn,
     }
@@ -64,7 +64,7 @@ fn refuse() {
     let mut dice = Dice::new(31);
     for _ in 0..200 {
         let mut ack = build(&mut dice);
-        ack.first = ack.largest.saturating_add(1);
+        ack.leading = ack.largest.saturating_add(1);
         assert_eq!(ack.check(), Err(Error::Value));
         assert_eq!(Frame::Ack(ack).write(), Err(Error::Value));
         let mut ack = build(&mut dice);

@@ -53,7 +53,7 @@ fn short() {
         let number = number(&mut dice);
         let mut header = Short {
             spin: dice.below(2) == 1,
-            phase: dice.below(2) == 1,
+            phase: quic::Parity::from(dice.below(2) == 1),
             dcid: dice.bytes(local),
             offset: 0,
         };
@@ -155,7 +155,7 @@ fn prefixes() {
         let drawn = number(&mut dice);
         let header = Short {
             spin: dice.below(2) == 1,
-            phase: dice.below(2) == 1,
+            phase: quic::Parity::from(dice.below(2) == 1),
             dcid: dice.bytes(local),
             offset: 0,
         };

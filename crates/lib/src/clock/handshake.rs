@@ -3,7 +3,7 @@ use crate::error::Error;
 use crypto::{Aead, Group, Hash};
 use http::Uri;
 use quic::{
-    Applied, Direction, Flight, Handshake, Header, Hearing, Kind, Opening, Param, Params, Side,
+    Applied, Direction, Flight, Handshake, Header, Hearing, Kind, Opening, Param, Side, Transport,
 };
 use socket::Datagram;
 use std::net::{SocketAddr, ToSocketAddrs};
@@ -117,7 +117,7 @@ pub(crate) fn start(clock: &super::Clock, uri: &Uri) -> Result<Session, Error> {
 
 fn offered(hello: Hello, scid: &[u8]) -> Result<Hello, Error> {
     let mut offer = hello.offer().clone();
-    let params = Params {
+    let params = Transport {
         list: vec![
             Param::Idle(30_000),
             Param::Source(scid.to_vec()),
