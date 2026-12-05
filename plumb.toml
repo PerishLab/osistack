@@ -49,7 +49,3 @@ note = "Public product introduction and contribution entry."
 [[layout.file]]
 name = ["CREDITS.md"]
 note = "The attribution registry and borrowing rules for sources osistack learns from."
-
-[[layout.file]]
-name = ["release-steps.md"]
-note = "Release sequence notes. Prep only; this file does not open, stamp, or ship a release."
